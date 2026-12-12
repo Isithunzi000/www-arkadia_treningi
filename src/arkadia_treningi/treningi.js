@@ -1,12 +1,18 @@
-// arkadia_treningi v1.0.2 | 24-09-2026
+// arkadia_treningi v1.0.3 | 12-12-2026
 // Kalkulator kosztow treningu umiejetnosci dla oficjalnego klienta arkadia.rpg.pl
 
 (function () {
   'use strict';
 
-  var EXT_VERSION = '1.0.2';
-  var EXT_DATE    = '24-09-2026';
+  var EXT_VERSION = '1.0.3';
+  var EXT_DATE    = '12-12-2026';
   var UPDATE_URL  = 'https://isithunzi000.github.io/www-arkadia_treningi/index.json';
+
+  // Firefox aktualizuje rozszerzenie natywnie z updates.json (gecko.update_url),
+  // wiec reczny checker (modal + pobieranie zipa) jest tam wylaczony.
+  function isFirefox() {
+    try { return /firefox/i.test(navigator.userAgent); } catch (e) { return false; }
+  }
 
   // =========================================================================
   // SILNIK (czysta matematyka + dane; port 1:1 z pluginu Dargoth 1.6.7)
@@ -1514,6 +1520,7 @@
   }
 
   setTimeout(function () {
+    if (isFirefox()) return; // natywna aktualizacja FF z updates.json
     fetch(UPDATE_URL, { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (data) {
