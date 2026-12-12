@@ -18,7 +18,7 @@ Rozszerzenie samo sprawdza dostępność nowej wersji i wyświetla powiadomienie
 
 ## Firefox
 
-1. Pobierz [arkadia_treningi.xpi](https://github.com/Isithunzi000/www-arkadia_treningi/releases/latest/download/arkadia_treningi.xpi) — zawsze najnowsza wersja
+1. Pobierz [arkadia_treningi.xpi](https://isithunzi000.github.io/www-arkadia_treningi/arkadia_treningi.xpi) — zawsze najnowsza wersja
 2. Firefox: `about:addons` (Ctrl+Shift+A) → koło zębate ⚙ → **Zainstaluj dodatek z pliku…** → wskaż pobrany XPI
 3. Zatwierdź instalację — dodatek jest podpisany, działa bez trybu dewelopera
 
